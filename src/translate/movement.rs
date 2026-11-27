@@ -28,7 +28,8 @@ pub fn rot_from_current(payload: &[u8], version: JavaMinecraftVersion) -> Option
 
 /// ENTITY_POSITION_SYNC, as `(client packet id, payload)`: since 26.3 a path replaces the
 /// delta; TELEPORT_ENTITY before 1.21.2. `None` for non-linear paths.
-// TODO: the velocity older clients expect is sent as zero.
+/// The delta of 1.21.2 to 26.2 is sent as zero: the client moves the entity to the position
+/// and never reads it.
 pub fn position_sync_from_current(
     mut payload: &[u8],
     version: JavaMinecraftVersion,
